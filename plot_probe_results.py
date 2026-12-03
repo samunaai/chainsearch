@@ -38,7 +38,7 @@ from tqdm.auto import tqdm
 
 RUN_TAG = "exp34"
 
-ASTAR_DIR = Path("/workspace/user/chainsearch_archives/data_pts/astar")
+ASTAR_DIR = Path("/workspace/sam/chainsearch_archives/data_pts/astar")
 PROBING_DIR = ASTAR_DIR / "probing"
 
 RESULTS_PATH = PROBING_DIR / f"{RUN_TAG}_astar_probe_results.pt"
@@ -139,10 +139,10 @@ plt.rcParams.update({
 TASK_DISPLAY = {
     "operation_reachability": "Operation reachability",
     "back_reachability": "BACK reachability",
-    "trace_outcome_trajectory": "Final-answer signal before BACK",
-    "terminal_outcome_controls": "Terminal final-answer signal",
-    "trace_outcome_operation_decisions": "Final-answer signal at operation decisions",
-    "trace_outcome_back_decisions": "Final-answer signal at BACK decisions",
+    "trace_outcome_trajectory": "Final answer signal before BACK",
+    "terminal_outcome_controls": "Terminal final answer signal",
+    "trace_outcome_operation_decisions": "Final answer signal at operation decisions",
+    "trace_outcome_back_decisions": "Final answer signal at BACK decisions",
 }
 
 CHECKPOINT_DISPLAY = {
@@ -180,7 +180,7 @@ SEMANTIC_GROUPS = {
         "sections": REACHABILITY_SECTIONS,
     },
     "final_answer_signal": {
-        "title": "Final-answer signal",
+        "title": "Final answer signal",
         "sample_title": "Correct and incorrect samples: Degree of separation at the decision boundary",
         "negative_label": "Incorrect final answer",
         "positive_label": "Correct final answer",
@@ -641,7 +641,7 @@ def semantic_attention_data(
 
 
 def plot_attention_position_distributions(ctx: PlotContext) -> list[Path]:
-    """Exactly two figures: one reachability figure and one final-answer figure."""
+    """Exactly two figures: one reachability figure and one final answer figure."""
 
     outputs: list[Path] = []
     rng = np.random.default_rng(42)
@@ -712,7 +712,7 @@ def plot_attention_position_distributions(ctx: PlotContext) -> list[Path]:
         )
 
         figure_title = {
-            "final_answer_signal": "Probe Final-answer performance across token positions",
+            "final_answer_signal": "Probe Final answer performance across token positions",
             "reachability": "Probe Reachability performance across token positions",
         }[group_name]
         title_fontsize = 12.5
@@ -1068,7 +1068,7 @@ def trace_progress_diagnostics(
 
 def plot_trace_progress(ctx: PlotContext) -> list[Path]:
     """
-    Final-answer correctness at repeated pre-BACK positions.
+    Final answer correctness at repeated pre-BACK positions.
 
     One fixed validation-selected pre-BACK probe is used per representation.
     AUROC is then recomputed separately at different BACK stages.
@@ -1126,7 +1126,7 @@ def plot_trace_progress(ctx: PlotContext) -> list[Path]:
         ax,
         "test_auroc",
         title=(
-            "Final-answer signal over normalized trace progress\n"
+            "Final answer signal over normalized trace progress\n"
             "measured at pre-BACK events across all trace lengths"
         ),
         xlabel="Normalized BACK-event progress",
@@ -1211,7 +1211,7 @@ def plot_trace_progress(ctx: PlotContext) -> list[Path]:
             ax,
             "test_auroc",
             title=(
-                f"Final-answer signal for traces with {total_backtracks} BACKs\n"
+                f"Final answer signal for traces with {total_backtracks} BACKs\n"
                 f"measured immediately before each BACK event "
                 f"(n={trace_count} test traces)"
             ),
@@ -1257,7 +1257,7 @@ def plot_decision_point_progress(ctx: PlotContext) -> list[Path]:
 
 def _plot_decision_point_progress(ctx: PlotContext, max_backtracks: int | None = None) -> list[Path]:
     """
-    Final-answer correctness across probed token positions.
+    Final answer correctness across probed token positions.
 
     Each token-position type uses its own validation-selected probe. AUROC is computed
     separately within token-position type and progress bin before AUROCs are
@@ -1430,7 +1430,7 @@ def _plot_decision_point_progress(ctx: PlotContext, max_backtracks: int | None =
     finish_axis(
         ax,
         "test_auroc",
-        title=f"Final-answer decodability across trace progress{restriction}",
+        title=f"Final answer decodability across trace progress{restriction}",
         title_fontsize=12,
         xlabel="Normalized decision point progress",
         ylabel="Test AUROC",
@@ -1579,9 +1579,9 @@ def plot_compact_decision_progress_figure(
         )
 
     title = (
-        "Final-answer decodability across trace progress"
+        "Final answer decodability across trace progress"
         if max_backtracks is None
-        else f"Final-answer decodability with at most {max_backtracks} BACKs"
+        else f"Final answer decodability with at most {max_backtracks} BACKs"
     )
     title_y = (
         COMPACT_ALL_TRACES_TITLE_Y
@@ -1739,7 +1739,7 @@ def draw_compact_attention_position_panel(
 
 
 def plot_compact_attention_position_figure(ctx: PlotContext) -> Path:
-    """Stack reachability above final-answer attention-head distributions."""
+    """Stack reachability above final answer attention-head distributions."""
 
     fig, axes = plt.subplots(
         2,
@@ -1760,7 +1760,7 @@ def plot_compact_attention_position_figure(ctx: PlotContext) -> Path:
         axes[1],
         ctx,
         group_name="final_answer_signal",
-        panel_title="Probe Final-answer performance across token positions",
+        panel_title="Probe Final answer performance across token positions",
         rng=rng,
     )
 
@@ -1842,7 +1842,7 @@ PLOT_REGISTRY: dict[str, tuple[str, Callable[[PlotContext], list[Path]]]] = {
         plot_trace_progress,
     ),
     "decision_point_progress": (
-        "final-answer signal across all semantic decision points",
+        "final answer signal across all semantic decision points",
         plot_decision_point_progress,
     ),
     "paper_compact_figures": (

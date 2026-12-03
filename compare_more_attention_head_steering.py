@@ -2,7 +2,7 @@
 """Validation-selected attention-head steering comparison for ChainSearch.
 
 This is a standalone experiment driver.  It compares unit-normalised Probe,
-CAA, and (for final-answer correctness only) Direct Optimisation directions at
+CAA, and (for final answer correctness only) Direct Optimisation directions at
 the same CAA-selected attention-head locations.  Intervention energy is held
 constant across methods by scaling every unit direction with the corresponding
 CAA raw-vector norm.
@@ -109,7 +109,7 @@ METHOD_PANEL_DISPLAY = {
 
 OUTCOME_PANEL_DISPLAY = {
     "reachability": "Reachability",
-    "final_answer": "Final-Answer Accuracy",
+    "final_answer": "Final answer Accuracy",
 }
 
 @dataclass(frozen=True)
@@ -2709,7 +2709,7 @@ def plot_heldout_headcount_counts(
         draw_paired_count_bars(axis, list(args.head_counts), methods, lookup, primary_outcome_field(next(iter(lookup.values()))))
         axis.set_xticks(range(len(args.head_counts)), [str(value) for value in args.head_counts])
         axis.tick_params(axis="both", labelsize=11, colors=PAPER_DEEP_BLUE)
-        panel_title = ("Next-state reachability" if track == "reachability" else "Final-answer correctness")
+        panel_title = ("Next-state reachability" if track == "reachability" else "Final answer correctness")
         axis.set_title(panel_title, fontsize=13.0)
         axis.legend(fontsize=10, loc="best")
     fig.suptitle("Effect of attention-head count on steering", x=0.53, y=0.985, fontsize=14.75, color=PAPER_TITLE, )
@@ -2751,7 +2751,7 @@ def plot_heldout_position_counts(
         panel_title = (
             "Steering next-state reachability\nusing reachability directions"
             if track == "reachability"
-            else "Steering final-answer correctness\nusing final-answer directions"
+            else "Steering final answer correctness\nusing final answer directions"
         )
         axis.set_title(panel_title, fontsize=13.0)
 
@@ -2821,7 +2821,7 @@ def plot_reachability_local_global_counts(
         (
             axes[1],
             "expr_target_correct",
-            "Steering final-answer correctness\nusing reachability directions",
+            "Steering final answer correctness\nusing reachability directions",
         ),
     ):
         draw_paired_count_bars(axis, list(args.checkpoints), methods, lookup, 
@@ -2875,13 +2875,13 @@ def plot_local_global_position_counts(
             fig.add_subplot(grid[0, 0]),
             "final_answer",
             "expr_target_correct",
-            "Steering final-answer correctness\nusing final-answer directions",
+            "Steering final answer correctness\nusing final answer directions",
         ),
         (
             fig.add_subplot(grid[0, 1]),
             "reachability",
             "expr_target_correct",
-            "Steering final-answer correctness\nusing reachability directions",
+            "Steering final answer correctness\nusing reachability directions",
         ),
     )
 
@@ -2913,41 +2913,51 @@ def plot_local_global_position_counts(
         )
         axis.tick_params(axis="both", labelsize=11, colors=PAPER_DEEP_BLUE)
 
-        setting_labels = {
-            METHOD_DISPLAY[method]: (
-                f"{METHOD_DISPLAY[method]} "
-                f"({args.reference_head_count} heads, "
-                f"β={state['selected_betas'][selection_key(method, task)]:g})"
-            )
-            for method in methods
-        }
-        handles, labels = axis.get_legend_handles_labels()
-        axis.legend(
-            handles,
-            [setting_labels.get(label, label) for label in labels],
-            fontsize=8.5,
-            loc="best",
-        )
         if field == "expr_target_correct":
             final_answer_axes.append(axis)
 
-    # Compare both final-answer panels on the same scale.
+    # Compare both final answer panels on the same scale.
     if final_answer_axes:
         lower = min(axis.get_ylim()[0] for axis in final_answer_axes)
         upper = max(axis.get_ylim()[1] for axis in final_answer_axes)
         for axis in final_answer_axes:
             axis.set_ylim(lower, upper)
 
+    # One shared legend, with each label appearing only once.
+    legend_entries = {}
+    for axis, *_ in panels:
+        handles, labels = axis.get_legend_handles_labels()
+        for handle, label in zip(handles, labels):
+            legend_entries.setdefault(label, handle)
+        # Remove any legend created by the plotting helper.
+        if axis.get_legend() is not None:
+            axis.get_legend().remove()
+
+    legend = fig.legend(
+        list(legend_entries.values()),
+        list(legend_entries.keys()),
+        loc="upper center",
+        bbox_to_anchor=(0.53, 0.945),
+        ncol=max(1, len(legend_entries)),
+        fontsize=11,
+        frameon=True,
+        facecolor="white",
+        edgecolor=PAPER_DEEP_BLUE,
+        framealpha=1.0,
+        borderpad=0.4,
+    )
+    legend.get_frame().set_linewidth(0.8)
+
     fig.suptitle(
-        "Local and global effects of steering",
-        x=0.53, y=0.98, fontsize=15, color=PAPER_TITLE,
+        "Global effects of local steering",
+        x=0.53, y=0.99, fontsize=14, color=PAPER_TITLE,
     )
     fig.supxlabel(
         "Intervention position",
-        x=0.53, y=-0.02, fontsize=12, color=PAPER_DEEP_BLUE,
+        x=0.53, y=0.015, fontsize=12, color=PAPER_DEEP_BLUE,
     )
     fig.subplots_adjust(
-        left=0.08, right=0.985, top=0.80, bottom=0.29,
+        left=0.08, right=0.985, top=0.76, bottom=0.29,
         wspace=0.30, 
     )
 
@@ -3007,7 +3017,7 @@ def plot_directionality_counts(
         panel_title = (
             "Next-state reachability"
             if track == "reachability"
-            else "Final-answer correctness"
+            else "Final answer correctness"
         )
         axis.set_title(panel_title, fontsize=13.0)
         axis.tick_params(

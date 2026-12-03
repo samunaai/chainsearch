@@ -38,7 +38,7 @@ import torch
 # =============================================================================
 
 RUN_TAG = "exp34"
-ASTAR_DIR = Path("/workspace/user/chainsearch_archives/data_pts/astar")
+ASTAR_DIR = Path("/workspace/sam/chainsearch_archives/data_pts/astar")
 DEFAULT_INPUT = (ASTAR_DIR / "vector_types_comparison" / f"{RUN_TAG}_vector_types_comparison.pt")
 DEFAULT_OUTPUT_DIR = Path(f"{RUN_TAG}_steering_method_vector_plots")
 DEFAULT_DPI = 220
@@ -294,7 +294,7 @@ def plot_cross_method_stability(data: dict[str, Any], args: argparse.Namespace) 
         style_axis(ax, y_zero=True)
     axes[0].set_ylabel(r"Cross-method stability"+"\n"+r"(Type 1) $S^{\mathrm{M1}}$")
     fig.suptitle(
-        "Cross-method stability of final-answer directions",
+        "Cross-method stability of final answer directions",
         x=0.510,
         y=1.019,
         fontsize=14,
@@ -331,7 +331,7 @@ def plot_cross_position_stability(data: dict[str, Any], args: argparse.Namespace
         style_axis(ax, y_zero=True)
     axes[0].set_ylabel(r"Cross-position stability $S^{\mathrm{P}}$")
     fig.suptitle(
-        "Cross-position stability of final-answer directions",
+        "Cross-position stability of final answer directions",
         x=0.510,
         y=1.035,
         fontsize=14,
@@ -544,7 +544,7 @@ def plot_successive_position_stability(data: dict[str, Any], args: argparse.Name
             if family == "final_answer"
             else REPRESENTATION_ORDER
         )
-        title_family = "Reachability" if family == "reachability" else "Final-answer"
+        title_family = "Reachability" if family == "reachability" else "Final answer"
         context = "around BACK" if sequence == "back" else "during operations"
 
         # ADD THIS BLOCK HERE:

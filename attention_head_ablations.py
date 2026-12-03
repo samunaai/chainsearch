@@ -2610,7 +2610,7 @@ def plot_sparse_breadth_counts(
         axis.set_title(
             "Next-state reachability"
             if track == "reachability"
-            else "Final-answer correctness",
+            else "Final answer correctness",
             fontsize=13.0,
         )
 
@@ -2676,7 +2676,7 @@ def plot_local_to_global_counts(
         ),
         (
             "expr_target_correct",
-            "Final-answer correctness",
+            "Final answer correctness",
             "Incorrect → correct",
             "Correct → incorrect",
         ),
@@ -2781,7 +2781,7 @@ def plot_directionality_counts(
     fig, axes = plt.subplots(1, 2, figsize=(12.0, 4.9), squeeze=False)
     specifications = (
         ("next_state_viable", "Next-state reachability"),
-        ("expr_target_correct", "Final-answer correctness"),
+        ("expr_target_correct", "Final answer correctness"),
     )
     directions = (
         ("CAA direction (+β)", "#1C4587"),
@@ -2935,7 +2935,7 @@ def plot_local_to_global(state: dict[str, Any], paths: dict[str, Path], args: ar
             "Valid-and-reachable next-state change (pp)",
             "Local effect",
         ),
-        ("delta_expr_target_correct_rate", "Final-answer accuracy change (pp)", "Global effect"),
+        ("delta_expr_target_correct_rate", "Final answer accuracy change (pp)", "Global effect"),
     )
     for axis, (field, ylabel, title) in zip(axes, specifications):
         values, lower, upper = [], [], []

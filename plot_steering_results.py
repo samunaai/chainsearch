@@ -522,7 +522,7 @@ def prepare_paired_counts(
     trace_lines = [
         "CHAINSEARCH EXACT PAIRED STEERING TRANSITIONS",
         "",
-        "Every listed case changes final-answer correctness under steering.",
+        "Every listed case changes final answer correctness under steering.",
         "Counts are raw paired held-out intervention cases; weighted rates remain in the artifacts.",
         "",
     ]
@@ -1220,7 +1220,7 @@ def plot_dose_response(data: dict[str, Any], args: argparse.Namespace) -> list[P
             (COLOR_LOSS_FILL, COLOR_PANEL, COLOR_GAIN_FILL),
         )
         colour_map.set_bad(COLOR_BG)
-        family_title = "Final-answer" if label_family == "final_answer" else "Reachability"
+        family_title = "Final answer" if label_family == "final_answer" else "Reachability"
         fig, axes = plt.subplots(
             len(methods), len(representations),
             figsize=(3.3 * len(representations), 2.10 * len(methods) + 1.75),
@@ -1304,7 +1304,7 @@ def plot_dose_response(data: dict[str, Any], args: argparse.Namespace) -> list[P
         panel_top = 0.90 if label_family == "final_answer" else 0.87
         
         outcome_title = (
-            "final-answer correctness"
+            "final answer correctness"
             if label_family == "final_answer"
             else "next-state reachability"
         )
@@ -1404,7 +1404,7 @@ def plot_validation_stability(data: dict[str, Any], args: argparse.Namespace) ->
         fontsize=12.0,
     )
     fig.suptitle(
-        "How many steering configurations help or hurt final-answer correctness?",
+        "How many steering configurations help or hurt final answer correctness?",
         x=0.575, y=1.03, color=COLOR_TITLE, fontsize=15.5,
     ) 
     axes[0, 1].set_xlabel(
@@ -1469,7 +1469,7 @@ def plot_test_comparison(data: dict[str, Any], args: argparse.Namespace) -> list
         bbox_to_anchor=(0.54, 0.958), fontsize=10.5,
     )
     fig.suptitle(
-        "Final-answer steering effects by component and checkpoint",
+        "Final answer steering effects by component and checkpoint",
         x=0.54, y=0.985, color=COLOR_TITLE, fontsize=15,
     )
     fig.supxlabel(
@@ -1640,7 +1640,7 @@ def plot_rescue_damage(data: dict[str, Any], args: argparse.Namespace) -> list[P
         fontsize=11.5,
     )
     fig.suptitle(
-        "Final-answer effects of individual steering settings",
+        "Final answer effects of individual steering settings",
         x=0.54, y=0.983, color=COLOR_TITLE, fontsize=15.5,
     ) 
 
@@ -1770,7 +1770,7 @@ def plot_validity_tradeoff(data: dict[str, Any], args: argparse.Namespace) -> li
         fontsize=11.5,
     )
     fig.suptitle(
-        "Trace-validity outcomes for 10 settings with final-answer gains",
+        "Trace-validity outcomes for 10 settings with final answer gains",
         x=0.5525, y=0.965,
         color=COLOR_TITLE, fontsize=14.5,
     )
@@ -2154,7 +2154,7 @@ def plot_checkpoint_summary(data: dict[str, Any], args: argparse.Namespace) -> l
     colorbar.ax.tick_params(colors=COLOR_BLUE, labelsize=11.0)
     colorbar.outline.set_edgecolor(COLOR_BLUE)
     fig.suptitle(
-        "Overview of final-answer steering",
+        "Overview of final answer steering",
         x=0.54, y=0.960, color=COLOR_TITLE, fontsize=13.5,
     )
     ax.set_xlabel(
@@ -2220,7 +2220,7 @@ def plot_head_breadth(data: dict[str, Any], args: argparse.Namespace) -> list[Pa
         ) 
         axes[0, col].set_title(
             (
-                "Final-answer correctness"
+                "Final answer correctness"
                 if family == "final_answer"
                 else "Next-state reachability"
             ),
@@ -2325,7 +2325,7 @@ def plot_head_breadth_single_row(
 
         axes[0, col].set_title(
             (
-                "Final-answer correctness"
+                "Final answer correctness"
                 if family == "final_answer"
                 else "Next-state reachability"
             ),
@@ -2443,7 +2443,7 @@ def plot_intervention_frequency_compact(data: dict[str, Any], args: argparse.Nam
             show_direction_labels=False,
         )
         axes[0, col].set_title(
-            "Final-answer correctness"
+            "Final answer correctness"
             if family == "final_answer"
             else "Entire observed future remains reachable",
             fontsize=13.5, pad=7,
@@ -2552,7 +2552,7 @@ def plot_intervention_frequency_compact_single_row(
             axes[0, col].set_ylim(-1.65, 1.65)
         axes[0, col].set_title(
             (
-                "Final-answer correctness"
+                "Final answer correctness"
                 if family == "final_answer"
                 else "Next-state reachability"
             ),
@@ -2664,7 +2664,7 @@ def plot_native_direct_pairs(data: dict[str, Any], args: argparse.Namespace) -> 
         sharey=True,
     )
     for ax, outcome, title, xlabel in (
-        (axes[0], "final_answer", "Final-answer correctness", "Changed final-answer cases"),
+        (axes[0], "final_answer", "Final answer correctness", "Changed final answer cases"),
         (axes[1], "valid_trace", "Trace validity", "Changed valid-trace cases"),
     ):
         maximum = max(
