@@ -2,7 +2,7 @@
 
 <img src="assets/institutions.webp" alt="MBZUAI · Mila · RIKEN AIP · Tohoku University" width="500">
 
-Code for the paper **“On Reasoning Correctness Directions”**.
+Code for the paper **“On Reasoning Correctness Directions and the <br> ChainSearch Synthetic Task for Chain-of-Thought”**.
 
 📄 **Paper:** [arXiv:2610.25464](https://arxiv.org/abs/2610.25464)
 
