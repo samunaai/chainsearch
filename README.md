@@ -43,7 +43,7 @@ If you are inspired by this work, please consider citing our paper:
 
 ```bibtex
 @misc{nwadike2026reasoningcorrectnessdirections,
-  title         = {On Reasoning Correctness Directions},
+  title         = {ChainSearch: A Synthetic Task for Chain-of-Thought and a Study on <br>Reasoning Correctness Directions},
   author        = {Munachiso Samuel Nwadike and Zayd M. K. Zuhri and Rifo Genadi and Abzal Nurgazy and Ali Mekky and Alham Fikri Aji and Zangir Iklassov and Kentaro Inui},
   year          = {2026},
   eprint        = {2610.25464},
