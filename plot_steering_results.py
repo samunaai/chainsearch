@@ -32,7 +32,7 @@ import torch
 # =============================================================================
 
 RUN_TAG = "exp34"
-ASTAR_DIR = Path("/workspace/sam/minireason_archives/data_pts/astar")
+ASTAR_DIR = Path("/workspace/sam/chainsearch_archives/data_pts/astar")
 DEFAULT_INPUT = ASTAR_DIR / "steering_evaluations" / f"{RUN_TAG}_steering_suite.pt"
 DEFAULT_OUTPUT_DIR = Path(f"{RUN_TAG}_steering_results_plots")
 DEFAULT_DPI = 220
