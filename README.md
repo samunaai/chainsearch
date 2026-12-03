@@ -2,7 +2,7 @@
 
 <img src="assets/institutions.webp" alt="MBZUAI · Mila · RIKEN AIP · Tohoku University" width="500">
 
-Code for the paper **“ChainSearch: A Synthetic Task for Chain-of-Thought and a Study <br> on Reasoning Correctness Directions”**.
+Code for the paper **“On Reasoning Correctness Directions”**.
 
 📄 **Paper:** [arXiv:2610.25464](https://arxiv.org/abs/2610.25464)
 
@@ -43,7 +43,7 @@ If you are inspired by this work, please consider citing our paper:
 
 ```bibtex
 @misc{nwadike2026reasoningcorrectnessdirections,
-  title         = {ChainSearch: A Synthetic Task for Chain-of-Thought and a Study on Reasoning Correctness Directions},
+  title         = {On Reasoning Correctness Directions},
   author        = {Munachiso Samuel Nwadike and Zayd M. K. Zuhri and Rifo Genadi and Abzal Nurgazy and Ali Mekky and Alham Fikri Aji and Zangir Iklassov and Kentaro Inui},
   year          = {2026},
   eprint        = {2610.25464},
