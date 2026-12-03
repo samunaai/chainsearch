@@ -1956,7 +1956,7 @@ def plot_side_effects(data: dict[str, Any], args: argparse.Namespace) -> list[Pa
         ),
         (
             "raw_parseable_gain_count", "raw_parseable_loss_count",
-            "EXPR parseability", "+", "−",
+            "EXPR parseability", "↑", "↓",
         ),
     )
     cmap = matplotlib.colors.ListedColormap(
