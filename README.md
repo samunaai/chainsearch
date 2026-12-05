@@ -49,7 +49,7 @@ If you are inspired by this work, please consider citing our paper:
   eprint        = {2610.25464},
   archivePrefix = {arXiv},
   primaryClass  = {cs.AI},
-  note = {An earlier version was titled ``On Reasoning Correctness Directions''},
+  note          = {An earlier version was titled ``On Reasoning Correctness Directions''},
   url           = {https://arxiv.org/abs/2610.25464}
 }
 ```
